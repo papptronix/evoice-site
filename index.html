@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CarTalk — Voice AI for CarPlay</title>
+  <meta name="description" content="CarTalk is a voice assistant made for driving. Tap once on CarPlay and just talk: directions, music that fits the drive, your calendar and your smart home.">
+  <link rel="canonical" href="https://xn--autlife-c1a.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CarTalk — Voice AI for CarPlay">
+  <meta property="og:description" content="Tap once on CarPlay and just talk: directions, music that fits the drive, your calendar and your smart home.">
+  <meta property="og:url" content="https://xn--autlife-c1a.com/">
+  <meta property="og:image" content="https://xn--autlife-c1a.com/assets/screens/social-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="apple-itunes-app" content="app-id=6775711276">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -132,6 +141,87 @@
     }
     .app-store-btn:hover { opacity: 0.85; }
 
+    /* highlights: the car screen beside a short list of what you can do */
+    .highlights {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 56px;
+      align-items: center;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 40px 88px;
+    }
+    .carplay-shot {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 22px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+    .points { list-style: none; display: grid; gap: 14px; }
+    .points li {
+      position: relative;
+      padding-left: 20px;
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .points li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .points strong { color: var(--text); font-weight: 600; }
+
+    /* phone screens */
+    .screens {
+      border-top: 1px solid var(--border);
+      padding: 80px 40px 88px;
+      text-align: center;
+    }
+    .screens-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      max-width: 960px;
+      margin: 12px auto 0;
+    }
+    .screens-row figure { margin: 0; }
+    .screens-row img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .screens-row figcaption {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+    .screens-row figcaption a { color: var(--text); }
+
     /* features — JS-driven auto-scroll so it can be grabbed/overridden */
     .features {
       overflow-x: auto;
@@ -206,7 +296,10 @@
 
     @media (max-width: 600px) {
       nav { padding: 16px 20px; }
-      .hero { padding: 60px 20px 60px; }
+      .hero { padding: 60px 20px 48px; }
+      .highlights { grid-template-columns: 1fr; gap: 32px; padding: 8px 20px 64px; }
+      .screens { padding: 56px 20px 64px; }
+      .screens-row { grid-template-columns: 1fr; max-width: 320px; gap: 36px; }
       footer { padding: 24px 20px; }
     }
   </style>
@@ -222,13 +315,52 @@
     <div class="icon"><img src="AppIcon-1024.png" alt="CarTalk app icon"></div>
     <div class="badge"><span class="badge-dot"></span>Available on iPhone &amp; CarPlay</div>
     <h1>CarTalk<br><em>Voice AI for the road</em></h1>
-    <p class="subtitle">Your car, your home, your music, your road, your agents — one word away.</p>
+    <p class="subtitle">A voice assistant made for driving. Tap once on CarPlay and just talk.</p>
     <a class="app-store-btn" href="https://apps.apple.com/app/id6775711276">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
       </svg>
       Download on the App Store
     </a>
+  </section>
+
+  <section class="highlights" aria-label="What you can do">
+    <img class="carplay-shot" src="assets/screens/carplay.png" width="800" height="480"
+         alt="CarTalk on a CarPlay screen with two buttons: Speak and DriveSense">
+    <div>
+      <p class="eyebrow">What you can do</p>
+      <h2>One tap, then speak.</h2>
+      <ul class="points">
+        <li><strong>Get directions.</strong> "Find coffee on my way and take me there."</li>
+        <li><strong>Play music that fits the drive.</strong> Ask for a song, an artist or a mood.</li>
+        <li><strong>Let DriveSense DJ.</strong> It keeps picking songs to match the road, the weather and how you're driving.</li>
+        <li><strong>Control your home.</strong> Lights, locks, thermostat and garage with HomeKit, Home Assistant or Google Home.</li>
+        <li><strong>Stay on top of your day.</strong> Calendar, reminders, calls, weather and news.</li>
+        <li><strong>Share the music.</strong> Passengers join with a code to see what's playing, request songs and vote to skip.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="screens" aria-label="Screenshots">
+    <p class="eyebrow">On your iPhone</p>
+    <h2>Built for the car. Yours to control.</h2>
+    <div class="screens-row">
+      <figure>
+        <img src="assets/screens/phone-talk.jpg" width="660" height="1434" loading="lazy"
+             alt="CarTalk's main screen: a Start button under the words How can I help?">
+        <figcaption>Short spoken answers, and it keeps working with the phone locked.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screens/phone-passenger-dj.jpg" width="660" height="1434" loading="lazy"
+             alt="Passenger DJ: the song now playing, what is up next, and buttons to request a song, set the mood or vote to skip">
+        <figcaption>Passenger DJ: everyone in the car helps pick the music. <a href="dj.html">How it works</a></figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screens/phone-private.jpg" width="660" height="1434" loading="lazy"
+             alt="The page that explains how CarTalk uses AI, with links to each provider's privacy policy">
+        <figcaption>Your own key from OpenAI, Google Gemini or xAI Grok. No CarTalk account, no servers of ours.</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="features" aria-label="Features">
@@ -270,6 +402,13 @@
     </div>
     <div class="feature">
       <div class="feature-icon">
+        <span class="ico" style="--icon: url('assets/icons/link.svg')"></span>
+      </div>
+      <h3>Passenger DJ</h3>
+      <p>Turn it on and passengers scan a code to see what's playing, request songs, set the mood and vote to skip. Their phones talk to yours over Bluetooth, with no account and nothing to install.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-icon">
         <span class="ico" style="--icon: url('assets/icons/calendar.svg')"></span>
       </div>
       <h3>Calendar &amp; Reminders</h3>
@@ -302,6 +441,7 @@
   <footer>
     <p>© 2026 CarTalk · Ethan Papp / Papptronix</p>
     <div class="footer-links">
+      <a href="dj.html">Passenger DJ</a>
       <a href="privacy.html">Privacy Policy</a>
       <a href="terms.html">Terms of Service</a>
       <a href="delete.html">Delete My Data</a>
