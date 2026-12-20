@@ -57,7 +57,7 @@
     <p><strong>The short version</strong></p>
     <ul>
       <li>We do not run any servers and there are no CarTalk accounts. We never receive your conversations, your voice, your API keys, or your personal data.</li>
-      <li>To answer you, the App sends your voice and the details of your request straight from your phone to the AI provider you choose (OpenAI or Google Gemini), using your own API key. The App asks for your agreement before it does this.</li>
+      <li>To answer you, the App sends your voice and the details of your request straight from your phone to the AI provider you choose (OpenAI, Google Gemini or xAI Grok), using your own API key. The App asks for your agreement before it does this.</li>
       <li>Anonymous usage analytics are optional and off unless you turn them on.</li>
     </ul>
     <p>If you do not agree with this policy, please do not use the App.</p>
@@ -66,7 +66,7 @@
     <h2>1. What the App handles, and where it goes</h2>
 
     <h3>1.1 Your voice and requests (sent to your AI provider)</h3>
-    <p>When you start a session, your speech is streamed live over an encrypted connection to the AI provider you selected, <strong>OpenAI</strong> or <strong>Google Gemini</strong>, under your own API key. Text you type in keyboard mode goes the same way. Along with it, the App sends what the assistant needs to answer:</p>
+    <p>When you start a session, your speech is streamed live over an encrypted connection to the AI provider you selected, <strong>OpenAI</strong>, <strong>Google Gemini</strong> or <strong>xAI Grok</strong>, under your own API key. Text you type in keyboard mode goes the same way. Along with it, the App sends what the assistant needs to answer:</p>
     <ul>
       <li>The information a request calls for. Depending on what you ask, this can include your location, the contacts that match a name you said, calendar events, reminders, the weather, news headlines, and the names and states of your smart home devices.</li>
       <li>Things you have asked CarTalk to remember (including your name, if you gave it), and short notes about recent conversations so the assistant can pick up where you left off.</li>
@@ -104,13 +104,16 @@
     <h3>1.8 Contacts, Calendar, Reminders, Apple Music and notifications</h3>
     <p>With your permission the App reads these on your device to carry out what you ask. Only the items needed for a request are sent to your AI provider. The App's notifications are timers and location reminders that it creates itself; it cannot read other apps' notifications.</p>
 
-    <h3>1.9 News</h3>
+    <h3>1.9 Passenger DJ (optional, off unless you turn it on)</h3>
+    <p>Passengers in your car can scan a code and open CarTalk, or a small CarTalk App Clip, to see what DriveSense is playing, ask for a song or a mood, and vote to skip. Their phone talks directly to yours over Bluetooth; nothing passes through a server of ours, because we do not have one. Your phone sends theirs the songs playing and queued and the request your set is running on. Their phone sends yours what they type. Song searches are looked up in Apple Music by your phone. A mood request is added to the song-pick request your phone sends to OpenAI (section 1.2), exactly as your own request would be. A song a passenger asks for is remembered on your phone like any other song DriveSense played. The passenger's phone keeps a random identifier and your car's code so it can reconnect; on an App Clip, iOS deletes both when it removes the App Clip. We receive none of this. Bluetooth permission is used for this, on both phones.</p>
+
+    <h3>1.10 News</h3>
     <p>When you ask for news, the App fetches headlines from Google News. Your search terms, if any, are sent to Google as part of that request.</p>
 
-    <h3>1.10 Diagnostic logs</h3>
+    <h3>1.11 Diagnostic logs</h3>
     <p>The App keeps a short rolling log in memory (about the most recent 1,000 entries) to help with troubleshooting. Entries can include details of your requests, such as which features ran and the places or names involved. Logs stay on your device and are cleared when the App restarts. They leave your device only if you tap <strong>Send logs</strong>, which attaches them to an email that you send yourself.</p>
 
-    <h3>1.11 Analytics (optional, off unless you turn it on)</h3>
+    <h3>1.12 Analytics (optional, off unless you turn it on)</h3>
     <p>During setup you can choose to share anonymous usage analytics, and you can change this any time in Settings. If you turn it on, the App sends our analytics provider, PostHog:</p>
     <ul>
       <li>which features and controls you use, and</li>
@@ -133,14 +136,16 @@
     <table>
       <tr><th>Recipient</th><th>What is sent</th><th>When</th></tr>
       <tr><td>OpenAI (if selected)</td><td>Your voice or typed text, request details, remembered facts and recent-conversation notes, your API key</td><td>During a voice or text session</td></tr>
-      <tr><td>OpenAI</td><td>Music pick requests (section 1.2)</td><td>When you ask for music by mood, or use DriveSense</td></tr>
+      <tr><td>OpenAI</td><td>Music pick requests (section 1.2)</td><td>When you ask for music by mood, use DriveSense, or a passenger sets a mood with Passenger DJ</td></tr>
       <tr><td>Google Gemini (if selected)</td><td>Your voice or typed text, request details, remembered facts and recent-conversation notes, your API key</td><td>During a voice or text session</td></tr>
+      <tr><td>xAI Grok (if selected)</td><td>Your voice or typed text, request details, remembered facts and recent-conversation notes, your API key</td><td>During a voice or text session</td></tr>
       <tr><td>Google (Home SDK)</td><td>Sign-in requests and device commands</td><td>If you sign in to Google Home and use it</td></tr>
       <tr><td>Google News</td><td>News search terms</td><td>When you ask for news</td></tr>
       <tr><td>Apple</td><td>Location for weather, maps and directions; HomeKit, calendar and similar requests handled by iOS</td><td>When you use those features</td></tr>
+      <tr><td>A passenger's phone</td><td>The songs playing and queued, and the request the set is running on (section 1.9)</td><td>Only if you turn Passenger DJ on and a passenger joins</td></tr>
       <tr><td>Your Home Assistant server</td><td>Device queries and commands</td><td>If you connect Home Assistant and use it</td></tr>
       <tr><td>An AI agent you connect</td><td>Questions the assistant passes to it</td><td>If you connect one and ask for it</td></tr>
-      <tr><td>PostHog</td><td>Anonymous usage analytics (section 1.11)</td><td>Only if you turn analytics on</td></tr>
+      <tr><td>PostHog</td><td>Anonymous usage analytics (section 1.12)</td><td>Only if you turn analytics on</td></tr>
     </table>
     <p>We may also disclose information if required by law. Since we do not hold your data, there is normally nothing for us to disclose.</p>
     <hr>
@@ -169,6 +174,7 @@
     <ul>
       <li>OpenAI: <a href="https://openai.com/policies/privacy-policy">openai.com/policies/privacy-policy</a></li>
       <li>Google (Gemini, Google Home, Google News): <a href="https://policies.google.com/privacy">policies.google.com/privacy</a></li>
+      <li>xAI (Grok): <a href="https://x.ai/legal/privacy-policy">x.ai/legal/privacy-policy</a></li>
       <li>Anthropic: <a href="https://www.anthropic.com/legal/privacy">www.anthropic.com/legal/privacy</a></li>
       <li>Apple: <a href="https://www.apple.com/legal/privacy/">www.apple.com/legal/privacy/</a></li>
       <li>PostHog: <a href="https://posthog.com/privacy">posthog.com/privacy</a></li>

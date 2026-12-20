@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger DJ — CarTalk</title>
+  <meta name="description" content="Riding in a car that runs CarTalk? Scan the driver's code to see what is playing, ask for a song or a mood, and vote to skip.">
+  <!-- Once CarTalk is live on the App Store, add the Smart App Banner so Safari offers the App Clip:
+       <meta name="apple-itunes-app" content="app-id=6775711276, app-clip-bundle-id=digital.papp.EVoice.Clip, app-clip-display=card"> -->
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #111113;
+      --bg2: #18181b;
+      --border: rgba(255,255,255,0.07);
+      --text: #e4e4e7;
+      --muted: #71717a;
+      --accent: #dc2626;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+
+    main {
+      flex: 1;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card h2 .num {
+      width: 26px;
+      height: 26px;
+      background: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .card p, .card li {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .card ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .card li { margin-bottom: 4px; }
+
+    .card code {
+      background: rgba(255,255,255,0.06);
+      border-radius: 4px;
+      padding: 2px 6px;
+      font-size: 13px;
+      color: var(--text);
+      font-family: "SF Mono", "Fira Code", monospace;
+    }
+
+    .note {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      line-height: 1.7;
+    }
+    .note a { color: var(--muted); }
+
+    footer {
+      padding: 24px 40px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer p { font-size: 13px; color: var(--muted); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      main { padding: 48px 20px; }
+      footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a class="nav-logo" href="index.html">CarTalk</a>
+  </nav>
+
+  <main>
+    <h1>Passenger DJ</h1>
+    <p class="lead">Riding in a car that runs CarTalk? Scan the code the driver shows you to see what DriveSense is playing, ask for a song or a mood, and vote to skip. The driver stays in charge.</p>
+
+    <div class="card">
+      <h2><span class="num">1</span>Scan the code in the car</h2>
+      <p>Open the Camera on your iPhone and point it at the Passenger DJ code on the driver's phone or dashboard, then tap the CarTalk card that appears. It opens as an App Clip: nothing to install and no account.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">2</span>Allow Bluetooth</h2>
+      <p>Your phone talks only to the driver's phone, over Bluetooth, so you need to be inside the car. There is no CarTalk server in between.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">3</span>If you see this page instead</h2>
+      <p>The App Clip did not open on this device. Passenger DJ needs:</p>
+      <ul>
+        <li>an iPhone on iOS 17 or later (it is not available on Android), and</li>
+        <li>an Apple Account that can use App Clips. Apple does not offer them to children under 13 or to accounts with Ask to Buy.</li>
+      </ul>
+      <p style="margin-top: 12px;">If you have CarTalk installed, open Settings → Passenger DJ → Join a car and type the 16 characters shown under the driver's code.</p>
+    </div>
+
+    <div class="card">
+      <h2><span class="num">4</span>For the driver</h2>
+      <p>In CarTalk, open Settings → Passenger DJ → Invite passengers, turn it on and show the code. Bluetooth has to be on. You can pause requests or make a new code at any time.</p>
+    </div>
+
+    <p class="note">
+      The driver's phone looks songs up in Apple Music and passes mood requests to OpenAI, which picks the songs. Passengers need no account and we receive nothing. See our <a href="privacy.html">Privacy Policy</a>.
+    </p>
+  </main>
+
+  <footer>
+    <p>© 2026 CarTalk · Ethan Papp / Papptronix</p>
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="index.html">Home</a>
+    </div>
+  </footer>
+
+</body>
+</html>
